@@ -66,7 +66,7 @@ body{margin:0;background:#E9E9E3;color:var(--mid);font-family:Archivo,sans-serif
 <div class="meta"><div><b>Page logo, light</b><br><span>400 × 400 · paper</span></div><button class="dl">Download PNG</button></div>
 </div>
 
-<div class="item" data-w="1128" data-h="188" data-scale="0.74" data-ratio="3.7234" data-name="consentique-company-cover-4200x700">
+<div class="item" data-w="1128" data-h="188" data-scale="0.74" data-ratio="1" data-cw="4200" data-ch="700" data-name="consentique-company-cover-4200x700">
 <div class="view"><div class="a" style="width:1128px;height:188px;background:var(--paper);display:flex">
 <div style="flex:1;display:flex;flex-direction:column;justify-content:center;padding:0 0 0 250px;gap:10px">
 <span style="font-size:48px;font-weight:600;letter-spacing:-.055em;line-height:.9">Every face said <span style="box-shadow:inset 0 -9px 0 var(--green)">yes.</span></span>
@@ -251,7 +251,8 @@ document.querySelectorAll('.item').forEach(function(it){
     var b=this; b.disabled=true; b.textContent='Exporting…';
     try{
       await document.fonts.ready;
-      var url=await htmlToImage.toPng(a,{width:w,height:h,pixelRatio:+it.dataset.ratio||1,style:{transform:'none'},cacheBust:true});
+      var o={width:w,height:h,pixelRatio:+it.dataset.ratio||1,style:{transform:'none'},cacheBust:true}; if(it.dataset.cw){o.canvasWidth=+it.dataset.cw;o.canvasHeight=+it.dataset.ch;o.pixelRatio=1;}
+      var url=await htmlToImage.toPng(a,o);
       var l=document.createElement('a'); l.download=it.dataset.name+'.png'; l.href=url; l.click();
       b.textContent='Download PNG';
     }catch(e){ b.textContent='Export failed, retry'; console.error(e); }
