@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Consentique · Every face said yes. (design demo)</title>
+<meta name="description" content="Design demo of the proposed Consentique homepage.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 104 56'%3E%3Crect width='104' height='56' rx='28' fill='%2300C389'/%3E%3Ccircle cx='76' cy='28' r='21' fill='%230B0B2B'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#0B0B2B}a:hover{color:#3D4BE0}
+.lbl{font:500 12px/1.4 'JetBrains Mono',monospace;letter-spacing:.06em;text-transform:uppercase;color:#55576B;margin:0}
+.src{border-collapse:separate;border-spacing:0;overflow:clip}
+.src th,.src td{border-bottom:1px solid #DADAD2;padding:18px 16px;text-align:left;vertical-align:top}
+.src thead th{border-bottom:2px solid #0B0B2B}
+.src tbody tr:last-child th,.src tbody tr:last-child td{border-bottom:0}
+</style>
+<style>
+.demo-bar{background:#00C389;color:#0B0B2B;font:500 12px 'JetBrains Mono',monospace;text-align:center;padding:8px 16px;letter-spacing:.04em}
+.hero{background:#0B0B2B;color:#F5F5F0;background-image:linear-gradient(#ffffff08 1px,transparent 1px),linear-gradient(90deg,#ffffff08 1px,transparent 1px);background-size:64px 64px}
+.hero-in{max-width:1280px;margin:0 auto;padding:88px 32px 96px;display:flex;flex-wrap:wrap;gap:56px;align-items:center}
+.hero-copy{flex:999 1 520px;min-width:0;display:flex;flex-direction:column;gap:26px}
+.hero h1{margin:0;font-weight:600;font-size:clamp(56px,8vw,112px);line-height:.9;letter-spacing:-.055em}
+.hero-lead{margin:0;font-size:22px;line-height:1.45;font-weight:500;max-width:600px}
+.hero-body{margin:0;font-size:17px;line-height:1.6;color:#C7C9D1;max-width:600px}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.btn{text-decoration:none;padding:17px 26px;font-size:16px;font-weight:600;display:inline-block}
+.btn-green{background:#00C389;color:#0B0B2B}.btn-green:hover{background:#2BD9A0;color:#0B0B2B}
+.btn-ghost{border:1.5px solid #F5F5F0;color:#F5F5F0;padding:15.5px 26px}.btn-ghost:hover{background:#F5F5F0;color:#0B0B2B}
+.btn-link{color:#F5F5F0;font-weight:600;padding:17px 10px;text-underline-offset:5px}.btn-link:hover{color:#00C389}
+.pulse{display:inline-block;width:8px;height:8px;border-radius:50%;background:#00C389;margin-right:8px;box-shadow:0 0 0 0 #00C38999;animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 10px #00C38900}100%{box-shadow:0 0 0 0 #00C38900}}
+.dash{flex:1 1 440px;min-width:0;position:relative;display:flex;flex-direction:column;gap:16px}
+.sample{position:absolute;top:-28px;right:0;font:500 11px 'JetBrains Mono',monospace;color:#8E90A6;letter-spacing:.08em}
+.card{background:#FFFFFF;color:#0B0B2B;padding:22px;display:flex;flex-direction:column;gap:14px;flex:1 1 200px;min-width:0;transition:opacity .4s}
+.card-main{padding:26px;gap:20px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.who{display:flex;gap:14px;align-items:center}
+.avatar{width:56px;height:56px;border-radius:50%;background:#DCDDE5;display:flex;align-items:center;justify-content:center;text-align:center;font-size:9px;color:#55576B;flex-shrink:0}
+.mono{font-family:'JetBrains Mono',monospace;font-size:12px}.muted{color:#55576B}.small{font-size:13px}
+.status{background:#DDF3EA;color:#06603F;font-weight:600;font-size:13px;padding:5px 12px;transition:all .3s}
+.status.off{background:#E9E9EE;color:#3A3C58}
+.grid4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;font-size:14px;border-top:1px solid #E6E6E0;padding-top:16px}
+.grid4 b{display:block;font-weight:600;margin-top:2px}
+.switch-row{border-top:1px solid #E6E6E0;padding-top:16px;font-size:14px;color:#2E3048}
+.switch{width:64px;height:34px;border-radius:999px;border:0;background:#C7C9D1;position:relative;cursor:pointer;flex-shrink:0;transition:background .3s}
+.switch span{position:absolute;top:4px;left:4px;width:26px;height:26px;border-radius:50%;background:#FFFFFF;transition:transform .3s}
+.switch.on{background:#00C389}.switch.on span{background:#0B0B2B;transform:translateX(30px)}
+.switch:focus-visible{outline:3px solid #3D4BE0;outline-offset:3px}
+.dash-row{display:flex;flex-wrap:wrap;gap:16px}
+.bars{display:flex;align-items:flex-end;gap:6px;height:72px}
+.bars i{flex:1;background:#0B0B2B;height:var(--h);transform-origin:bottom;animation:grow .9s cubic-bezier(.2,.8,.2,1) both}
+.bars i:last-child{background:#00C389}
+.bars i:nth-child(2){animation-delay:.05s}.bars i:nth-child(3){animation-delay:.1s}.bars i:nth-child(4){animation-delay:.15s}.bars i:nth-child(5){animation-delay:.2s}.bars i:nth-child(6){animation-delay:.25s}.bars i:nth-child(7){animation-delay:.3s}
+@keyframes grow{from{transform:scaleY(0)}}
+.verify-id{background:#F5F5F0;padding:10px 12px;font-size:13px}
+.verified{display:flex;gap:8px;align-items:center;font-size:13px;font-weight:600;color:#06603F}
+.verified.off{color:#3A3C58}
+.rise{animation:rise .8s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--d)}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}}
+.dimmed .card-main .grid4,.dimmed .card-main .who{opacity:.45}
+#verify-msg{font:13px 'JetBrains Mono',monospace;color:#C7C9D1;min-height:18px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="demo-bar">DESIGN DEMO · PROPOSED CONSENTIQUE HOMEPAGE · NOT THE LIVE SITE</div>
+
+<div style="background: #F5F5F0; color: #0B0B2B; font-family: Archivo, sans-serif">
+
+<header style="background: #FFFFFF; border-bottom: 1px solid #E6E6E0">
+<div style="max-width: 1280px; margin: 0 auto; padding: 16px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px">
+<a href="#" style="display: flex; align-items: center; gap: 10px; text-decoration: none"><svg width="44" height="24" viewBox="0 0 104 56" aria-hidden="true"><rect width="104" height="56" rx="28" fill="#00C389"></rect><circle cx="76" cy="28" r="21" fill="#0B0B2B"></circle></svg><span style="font-size: 23px; font-weight: 600; letter-spacing: -0.045em">consentique</span></a>
+<nav aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 8px 28px; font-size: 15px; font-weight: 500">
+<a href="#" style="text-decoration: none; white-space: nowrap">For talent</a>
+<a href="#" style="text-decoration: none; white-space: nowrap">For brands</a>
+<a href="#" style="text-decoration: none; white-space: nowrap">For agencies</a>
+<a href="#" style="text-decoration: none; white-space: nowrap">Trust centre</a>
+<a href="#" style="text-decoration: none; white-space: nowrap">Newsroom</a>
+<a href="#" style="text-decoration: none; white-space: nowrap">About</a>
+</nav>
+<div style="display: flex; gap: 10px; align-items: center">
+<a href="#" style="text-decoration: none; padding: 12px 14px; font-size: 15px; font-weight: 500">Sign in</a>
+<a href="#" style="text-decoration: none; background: #0B0B2B; color: #F5F5F0; padding: 12px 18px; font-size: 15px; font-weight: 600">Request access</a>
+</div>
+</div>
+</header>
+
+<section class="hero">
+<div class="hero-in">
+<div class="hero-copy">
+<p class="lbl" style="color:#C7C9D1"><span class="pulse"></span>Licensed likeness for AI</p>
+<h1>Every face<br>said yes.</h1>
+<p class="hero-lead">The person owns the record of their likeness, and shares in every licence sold.</p>
+<p class="hero-body">Any face can be generated now. Consentique is where brands and agencies hire real, named people who agreed to it, and where the value flows back to the face in the frame. Likeness, licensed at the source.</p>
+<div class="hero-cta">
+<a href="#" class="btn btn-green">Hire a cast</a>
+<a href="#" class="btn btn-ghost">License your face</a>
+<a href="#how" class="btn-link">See how it works</a>
+</div>
+</div>
+
+<div class="dash" aria-label="Product preview with sample data">
+<span class="sample">SAMPLE DATA</span>
+<div class="card card-main rise" style="--d:.1s" id="licence">
+<div class="row">
+<div class="who">
+<div class="avatar">Talent<br>photo</div>
+<div><b>[Talent name]</b><br><span class="mono muted">CQ-2026-04817</span></div>
+</div>
+<span class="status" id="status">Active</span>
+</div>
+<div class="grid4">
+<div><span class="muted">Scope</span><b>Paid social, web</b></div>
+<div><span class="muted">Territory</span><b>GCC, UK</b></div>
+<div><span class="muted">Term</span><b>12 months</b></div>
+<div><span class="muted">Talent share</span><b>[X]%</b></div>
+</div>
+<div class="row switch-row">
+<span id="switch-label">Consent on. Talent can switch it off at any time.</span>
+<button type="button" class="switch on" id="switch" aria-pressed="true" aria-label="Consent switch"><span></span></button>
+</div>
+</div>
+<div class="dash-row">
+<div class="card rise" style="--d:.25s">
+<span class="muted small">Earnings to talent</span>
+<div class="bars" aria-hidden="true"><i style="--h:30%"></i><i style="--h:42%"></i><i style="--h:38%"></i><i style="--h:56%"></i><i style="--h:64%"></i><i style="--h:78%"></i><i style="--h:92%"></i></div>
+<span class="mono muted small">Illustrative only</span>
+</div>
+<div class="card rise" style="--d:.4s">
+<span class="muted small">Verify a licence</span>
+<div class="mono verify-id">CQ-2026-04817</div>
+<div class="verified" id="verified"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="#00C389"/><path d="M4.8 8.2l2.2 2.2 4-4.4" fill="none" stroke="#0B0B2B" stroke-width="1.8" stroke-linecap="round"/></svg><span>Verified · checked just now</span></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+
+<section style="background: #0B0B2B; color: #F5F5F0">
+<div style="max-width: 1280px; margin: 0 auto; padding: 22px 32px; display: flex; flex-wrap: wrap; gap: 12px 32px; align-items: center; justify-content: space-between">
+<span style="font: 12px 'JetBrains Mono', monospace; letter-spacing: .06em; color: #C7C9D1">DESIGNED AROUND THE RULES NOW IN FORCE</span>
+<div style="display: flex; flex-wrap: wrap; gap: 10px 28px; font-size: 14px; font-weight: 500">
+<span>EU AI Act, Art. 50</span><span>NY Fashion Workers Act</span><span>NO FAKES Act</span><span>UK and EU GDPR, Art. 9</span><span>UAE PDPL</span>
+</div>
+</div>
+</section>
+
+<section>
+<div style="max-width: 1280px; margin: 0 auto; padding: 104px 32px; display: flex; flex-wrap: wrap; gap: 32px 64px">
+<div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
+<p class="lbl">The shift</p>
+<h2 style="margin: 0; font-weight: 600; font-size: clamp(40px, 5vw, 64px); line-height: .95; letter-spacing: -0.05em">The face is generated. The person is real.</h2>
+</div>
+<p style="flex: 1 1 420px; min-width: 0; margin: 0; align-self: flex-end; font-size: 19px; line-height: 1.6; color: #2E3048">For a century, putting a face in your content meant booking a person for a shoot. AI changed the method, not the fact that a real person sits behind the face. The image can be made in minutes now, in any pose, any market, any format. The open question is no longer whether you can make it, it is whether the person in it agreed.</p>
+</div>
+</section>
+
+<section id="how" style="background: #FFFFFF">
+<div style="max-width: 1280px; margin: 0 auto; padding: 104px 32px; display: flex; flex-direction: column; gap: 48px">
+<div style="display: flex; flex-direction: column; gap: 18px; max-width: 760px">
+<p class="lbl">How it works</p>
+<h2 style="margin: 0; font-weight: 600; font-size: clamp(40px, 5vw, 64px); line-height: .95; letter-spacing: -0.05em">One yes. On the record. Switchable for life.</h2>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 24px">
+<div style="flex: 1 1 300px; min-width: 0; background: #F5F5F0; padding: 32px; display: flex; flex-direction: column; gap: 16px">
+<span style="font: 500 13px 'JetBrains Mono', monospace; color: #55576B">01 · TALENT</span>
+<h3 style="margin: 0; font-size: 28px; font-weight: 600; letter-spacing: -0.035em">Say yes, on your terms</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #2E3048">Record your likeness once, set the uses you allow, the markets and the price. You keep the record.</p>
+</div>
+<div style="flex: 1 1 300px; min-width: 0; background: #F5F5F0; padding: 32px; display: flex; flex-direction: column; gap: 16px">
+<span style="font: 500 13px 'JetBrains Mono', monospace; color: #55576B">02 · BRANDS AND AGENCIES</span>
+<h3 style="margin: 0; font-size: 28px; font-weight: 600; letter-spacing: -0.035em">License a cast that clears</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #2E3048">Pick real, named people. Every licence names scope, territory and term, and ships with a signed record your legal team can check.</p>
+</div>
+<div style="flex: 1 1 300px; min-width: 0; background: #0B0B2B; color: #F5F5F0; padding: 32px; display: flex; flex-direction: column; gap: 16px">
+<span style="font: 500 13px 'JetBrains Mono', monospace; color: #C7C9D1">03 · EVERYONE</span>
+<h3 style="margin: 0; font-size: 28px; font-weight: 600; letter-spacing: -0.035em">See it. Verify it. Switch it.</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #C7C9D1">Talent sees every use and can switch consent off. Anyone can check a licence's live status from its ID.</p>
+<div style="display: flex; gap: 12px; align-items: center; margin-top: auto"><svg width="52" height="28" viewBox="0 0 104 56" aria-hidden="true"><rect width="104" height="56" rx="28" fill="#00C389"></rect><circle cx="76" cy="28" r="21" fill="#0B0B2B"></circle></svg><svg width="52" height="28" viewBox="0 0 104 56" aria-hidden="true"><rect width="104" height="56" rx="28" fill="#3A3C58"></rect><circle cx="28" cy="28" r="21" fill="#C7C9D1"></circle></svg></div>
+</div>
+</div>
+</div>
+</section>
+
+<section>
+<div style="max-width: 1280px; margin: 0 auto; padding: 104px 32px; display: flex; flex-wrap: wrap; gap: 24px">
+<div style="flex: 1 1 480px; min-width: 0; background: #FFFFFF; padding: 40px; display: flex; flex-direction: column; gap: 18px">
+<p class="lbl">Why now</p>
+<h2 style="margin: 0; font-weight: 600; font-size: 38px; line-height: 1; letter-spacing: -0.045em">The law is settling on one answer: a yes on the record.</h2>
+<p style="margin: 0; font-size: 16px; line-height: 1.65; color: #2E3048">New York's Fashion Workers Act, in force since 19 June 2025, requires clear written consent naming scope, purpose, duration and pay, and puts the duty on the advertiser, not only the agency. The NO FAKES Act cleared the Senate Judiciary Committee on a unanimous vote in June 2026. Acting early is the advantage, because the standard is already visible.</p>
+<div style="margin-top: auto; border-top: 2px solid #0B0B2B; padding-top: 16px; display: flex; gap: 16px; align-items: baseline; flex-wrap: wrap"><span style="font-size: 48px; font-weight: 600; letter-spacing: -0.05em">$750,000</span><span style="font-size: 14px; color: #55576B">statutory damages a violation under the NO FAKES Act</span></div>
+</div>
+<div style="flex: 1 1 480px; min-width: 0; background: #FFFFFF; padding: 40px; display: flex; flex-direction: column; gap: 18px">
+<p class="lbl">The risk</p>
+<h2 style="margin: 0; font-weight: 600; font-size: 38px; line-height: 1; letter-spacing: -0.045em">A standard release was written for retouching, not for generating.</h2>
+<p style="margin: 0; font-size: 16px; line-height: 1.65; color: #2E3048">Where consent is thin, the fight is a contract fight. In Pujols v Rainbow Shops, a model found AI generated images of herself in poses she never shot, and the retailer is defending on the scope of an old release. The safe path is a clear yes, on the record, before the work is made.</p>
+<div style="margin-top: auto; border-top: 2px solid #0B0B2B; padding-top: 16px; display: flex; gap: 16px; align-items: baseline; flex-wrap: wrap"><span style="font-size: 48px; font-weight: 600; letter-spacing: -0.05em">16 Jul 2026</span><span style="font-size: 14px; color: #55576B">injunction denied, the defence resting on an old release</span></div>
+</div>
+</div>
+</section>
+
+<section style="background: #00C389">
+<div style="max-width: 1280px; margin: 0 auto; padding: 104px 32px; display: flex; flex-wrap: wrap; gap: 48px; align-items: center">
+<div style="flex: 1 1 380px; min-width: 0; aspect-ratio: 1 / 1; background: #7FDDBE; display: flex; align-items: center; justify-content: center; color: #0B0B2B; font-size: 14px">Teacher, recording her lesson</div>
+<div style="flex: 999 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 22px">
+<p class="lbl" style="color: #0B0B2B">Licensed by the people in it</p>
+<h2 style="margin: 0; font-weight: 600; font-size: clamp(40px, 5vw, 64px); line-height: .95; letter-spacing: -0.05em">Built on permission. Powered by ownership.</h2>
+<p style="margin: 0; font-size: 18px; line-height: 1.6">Picture a teacher who recorded one lesson, gave her yes on the record, and set the terms herself. Her licensed avatar now teaches that lesson in classrooms far from her own, and each time a brand licenses it she shares in it again.</p>
+<div style="background: #FFFFFF; padding: 8px 22px">
+<div style="display: flex; justify-content: space-between; align-items: center; padding: 14px 0; border-bottom: 1px solid #E6E6E0; gap: 16px"><span style="font-size: 16px; font-weight: 600">E-learning · GCC</span><svg width="48" height="26" viewBox="0 0 104 56" aria-hidden="true"><rect width="104" height="56" rx="28" fill="#00C389"></rect><circle cx="76" cy="28" r="21" fill="#0B0B2B"></circle></svg></div>
+<div style="display: flex; justify-content: space-between; align-items: center; padding: 14px 0; border-bottom: 1px solid #E6E6E0; gap: 16px"><span style="font-size: 16px; font-weight: 600">Corporate training · UK</span><svg width="48" height="26" viewBox="0 0 104 56" aria-hidden="true"><rect width="104" height="56" rx="28" fill="#00C389"></rect><circle cx="76" cy="28" r="21" fill="#0B0B2B"></circle></svg></div>
+<div style="display: flex; justify-content: space-between; align-items: center; padding: 14px 0; gap: 16px"><span style="font-size: 16px; font-weight: 600; color: #55576B">Political advertising</span><svg width="48" height="26" viewBox="0 0 104 56" aria-hidden="true"><rect width="104" height="56" rx="28" fill="#C7C9D1"></rect><circle cx="28" cy="28" r="21" fill="#FFFFFF"></circle></svg></div>
+</div>
+<p style="margin: 0; font-size: 18px; line-height: 1.6; font-weight: 600">She can see every use, and she can switch off.</p>
+</div>
+</div>
+</section>
+
+<section>
+<div style="max-width: 1280px; margin: 0 auto; padding: 104px 32px; display: flex; flex-direction: column; gap: 40px">
+<div style="display: flex; flex-wrap: wrap; gap: 24px 64px; align-items: flex-end; justify-content: space-between">
+<div style="display: flex; flex-direction: column; gap: 18px"><p class="lbl">The ground this stands on</p><h2 style="margin: 0; font-weight: 600; font-size: clamp(40px, 5vw, 64px); line-height: .95; letter-spacing: -0.05em">Every claim carries a source.</h2></div>
+<p style="margin: 0; max-width: 440px; font-size: 16px; line-height: 1.6; color: #2E3048">The market size, the adoption and the public support for consent, each with where it came from.</p>
+</div>
+<div style="overflow-x: auto; background: #FFFFFF">
+<table class="src" style="width: 100%; min-width: 760px">
+<thead><tr><th scope="col" style="width: 20%; font: 500 12px 'JetBrains Mono', monospace; color: #55576B">FIGURE</th><th scope="col" style="width: 52%; font: 500 12px 'JetBrains Mono', monospace; color: #55576B">WHAT IT MEANS</th><th scope="col" style="width: 28%; font: 500 12px 'JetBrains Mono', monospace; color: #55576B">SOURCE</th></tr></thead>
+<tbody>
+<tr><th scope="row" style="font-size: 32px; font-weight: 600; letter-spacing: -0.04em">84%</th><td style="font-size: 16px; line-height: 1.5">agree they should be protected from unauthorised AI use of their voice and likeness</td><td style="font: 13px/1.5 'JetBrains Mono', monospace; color: #3D4BE0">Boston University and Ipsos, Sep 2025</td></tr>
+<tr><th scope="row" style="font-size: 32px; font-weight: 600; letter-spacing: -0.04em">75%</th><td style="font-size: 16px; line-height: 1.5">support a right to license their likeness for AI</td><td style="font: 13px/1.5 'JetBrains Mono', monospace; color: #3D4BE0">Boston University and Ipsos, Sep 2025</td></tr>
+<tr><th scope="row" style="font-size: 32px; font-weight: 600; letter-spacing: -0.04em">60+</th><td style="font-size: 16px; line-height: 1.5">of the Fortune 100 already use one AI avatar company to make content</td><td style="font: 13px/1.5 'JetBrains Mono', monospace; color: #3D4BE0">Synthesia, 2025</td></tr>
+<tr><th scope="row" style="font-size: 32px; font-weight: 600; letter-spacing: -0.04em">$5–21bn</th><td style="font-size: 16px; line-height: 1.5">the synthetic media market, 2024 to a 2033 forecast</td><td style="font: 13px/1.5 'JetBrains Mono', monospace; color: #3D4BE0">Grand View Research</td></tr>
+<tr><th scope="row" style="font-size: 32px; font-weight: 600; letter-spacing: -0.04em">2 Aug 2026</th><td style="font-size: 16px; line-height: 1.5">the EU AI Act adds a duty to disclose AI generated people</td><td style="font: 13px/1.5 'JetBrains Mono', monospace; color: #3D4BE0">EU AI Act, Article 50</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+
+<section style="background: #FFFFFF">
+<div style="max-width: 1280px; margin: 0 auto; padding: 104px 32px; display: flex; flex-direction: column; gap: 40px">
+<div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-end; justify-content: space-between">
+<div style="display: flex; flex-direction: column; gap: 18px"><p class="lbl">Newsroom</p><h2 style="margin: 0; font-weight: 600; font-size: clamp(40px, 5vw, 64px); line-height: .95; letter-spacing: -0.05em">The law is moving. Here is where.</h2></div>
+<a href="#" style="font-size: 16px; font-weight: 600; text-underline-offset: 5px">See all the news →</a>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 16px">
+<a href="#" style="flex: 1 1 260px; min-width: 0; text-decoration: none; background: #F5F5F0; padding: 24px; display: flex; flex-direction: column; gap: 16px; min-height: 220px"><span style="align-self: flex-start; font: 500 11px 'JetBrains Mono', monospace; background: #0B0B2B; color: #F5F5F0; padding: 5px 9px">REGULATION</span><span style="font-size: 20px; font-weight: 600; line-height: 1.2; letter-spacing: -0.02em">EU AI Act transparency rules require labelling AI generated people from 2 August 2026</span><span style="margin-top: auto; font-size: 13px; color: #55576B">EU Artificial Intelligence Act, Article 50 →</span></a>
+<a href="#" style="flex: 1 1 260px; min-width: 0; text-decoration: none; background: #F5F5F0; padding: 24px; display: flex; flex-direction: column; gap: 16px; min-height: 220px"><span style="align-self: flex-start; font: 500 11px 'JetBrains Mono', monospace; background: #00C389; color: #0B0B2B; padding: 5px 9px">ACT</span><span style="font-size: 20px; font-weight: 600; line-height: 1.2; letter-spacing: -0.02em">Denmark moves to give people copyright over their own face and voice</span><span style="margin-top: auto; font-size: 13px; color: #55576B">Tech Policy Press →</span></a>
+<a href="#" style="flex: 1 1 260px; min-width: 0; text-decoration: none; background: #F5F5F0; padding: 24px; display: flex; flex-direction: column; gap: 16px; min-height: 220px"><span style="align-self: flex-start; font: 500 11px 'JetBrains Mono', monospace; background: #3D4BE0; color: #FFFFFF; padding: 5px 9px">CASE DECIDED</span><span style="font-size: 20px; font-weight: 600; line-height: 1.2; letter-spacing: -0.02em">New York court rules on AI voice cloning in Lehrman v Lovo</span><span style="margin-top: auto; font-size: 13px; color: #55576B">Skadden →</span></a>
+<a href="#" style="flex: 1 1 260px; min-width: 0; text-decoration: none; background: #F5F5F0; padding: 24px; display: flex; flex-direction: column; gap: 16px; min-height: 220px"><span style="align-self: flex-start; font: 500 11px 'JetBrains Mono', monospace; background: #C7C9D1; color: #0B0B2B; padding: 5px 9px">IN THE NEWS</span><span style="font-size: 20px; font-weight: 600; line-height: 1.2; letter-spacing: -0.02em">YouTube names explicit consent as a formal answer to an AI likeness claim</span><span style="margin-top: auto; font-size: 13px; color: #55576B">Social Media Today →</span></a>
+</div>
+</div>
+</section>
+
+<section>
+<div style="max-width: 1280px; margin: 0 auto; padding: 104px 32px; display: flex; flex-direction: column; gap: 40px">
+<div style="display: flex; flex-direction: column; gap: 18px"><p class="lbl">Find your way in</p><h2 style="margin: 0; font-weight: 600; font-size: clamp(40px, 5vw, 64px); line-height: .95; letter-spacing: -0.05em">Built for the reason you are here.</h2></div>
+<div style="display: flex; flex-wrap: wrap; gap: 24px">
+<div style="flex: 1 1 300px; min-width: 0; background: #0B0B2B; color: #F5F5F0; padding: 36px; display: flex; flex-direction: column; gap: 18px; min-height: 300px"><span style="font: 500 12px 'JetBrains Mono', monospace; color: #00C389">FOR BRANDS</span><h3 style="margin: 0; font-size: 32px; font-weight: 600; line-height: 1; letter-spacing: -0.04em">Hire a cast, cleared at the source.</h3><p style="margin: 0; font-size: 16px; line-height: 1.6; color: #C7C9D1">Cast real, licensed people for AI content your legal team can sign off, and protect your campaigns at the source.</p><a href="#" style="margin-top: auto; color: #00C389; font-weight: 600; text-underline-offset: 5px">For brands →</a></div>
+<div style="flex: 1 1 300px; min-width: 0; background: #00C389; padding: 36px; display: flex; flex-direction: column; gap: 18px; min-height: 300px"><span style="font: 500 12px 'JetBrains Mono', monospace">FOR TALENT</span><h3 style="margin: 0; font-size: 32px; font-weight: 600; line-height: 1; letter-spacing: -0.04em">Get paid for your face.</h3><p style="margin: 0; font-size: 16px; line-height: 1.6">License your face, set your price and your rules, and keep all of the price you set.</p><a href="#" style="margin-top: auto; font-weight: 600; text-underline-offset: 5px">For talent →</a></div>
+<div style="flex: 1 1 300px; min-width: 0; background: #FFFFFF; padding: 36px; display: flex; flex-direction: column; gap: 18px; min-height: 300px"><span style="font: 500 12px 'JetBrains Mono', monospace; color: #55576B">FOR AGENCIES</span><h3 style="margin: 0; font-size: 32px; font-weight: 600; line-height: 1; letter-spacing: -0.04em">Deliver work that clears.</h3><p style="margin: 0; font-size: 16px; line-height: 1.6; color: #2E3048">Make AI content on real, consented people, and carry a clean record into every delivery.</p><a href="#" style="margin-top: auto; font-weight: 600; text-underline-offset: 5px">For agencies →</a></div>
+</div>
+</div>
+</section>
+
+<section style="background: #0B0B2B; color: #F5F5F0">
+<div style="max-width: 1280px; margin: 0 auto; padding: 112px 32px; display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-end; justify-content: space-between">
+<div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 22px">
+<svg width="104" height="56" viewBox="0 0 104 56" aria-hidden="true"><rect width="104" height="56" rx="28" fill="#00C389"></rect><circle cx="76" cy="28" r="21" fill="#0B0B2B"></circle></svg>
+<h2 style="margin: 0; font-weight: 600; font-size: clamp(56px, 8vw, 112px); line-height: .9; letter-spacing: -0.055em">Every face said yes.</h2>
+<p style="margin: 0; max-width: 620px; font-size: 18px; line-height: 1.6; color: #C7C9D1">The way a face is used has changed, and the version that clears is the one that agreed. Get ahead of it now, on a platform built around the yes.</p>
+</div>
+<div style="flex: 1 1 280px; display: flex; flex-wrap: wrap; gap: 12px">
+<a href="#" style="text-decoration: none; background: #00C389; color: #0B0B2B; padding: 17px 26px; font-size: 16px; font-weight: 600">Hire a cast</a>
+<a href="#" style="text-decoration: none; border: 1.5px solid #F5F5F0; color: #F5F5F0; padding: 15.5px 26px; font-size: 16px; font-weight: 600">License your face</a>
+</div>
+</div>
+</section>
+
+<footer style="background: #07071F; color: #C7C9D1">
+<div style="max-width: 1280px; margin: 0 auto; padding: 64px 32px 40px; display: flex; flex-direction: column; gap: 48px">
+<div style="display: flex; flex-wrap: wrap; gap: 40px 64px">
+<div style="flex: 2 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
+<div style="display: flex; align-items: center; gap: 10px"><svg width="44" height="24" viewBox="0 0 104 56" aria-hidden="true"><rect width="104" height="56" rx="28" fill="#00C389"></rect><circle cx="76" cy="28" r="21" fill="#07071F"></circle></svg><span style="font-size: 23px; font-weight: 600; letter-spacing: -0.045em; color: #F5F5F0">consentique</span></div>
+<label for="verify" style="font: 500 12px 'JetBrains Mono', monospace; letter-spacing: .06em; color: #C7C9D1">VERIFY A LICENCE</label>
+<div style="display: flex; max-width: 420px"><input id="verify" type="text" placeholder="CQ-2026-00000" style="flex: 1; min-width: 0; height: 48px; padding: 0 14px; border: 1px solid #3A3C58; background: #0B0B2B; color: #F5F5F0; font: 14px 'JetBrains Mono', monospace"><button type="button" style="height: 50px; padding: 0 18px; border: 0; background: #00C389; color: #0B0B2B; font: 600 14px Archivo, sans-serif">Check</button></div>
+</div>
+<nav aria-label="Footer" style="flex: 1 1 160px; display: flex; flex-direction: column; gap: 12px; font-size: 15px"><span style="font: 500 12px 'JetBrains Mono', monospace; color: #8E90A6">PLATFORM</span><a href="#" style="color: #F5F5F0; text-decoration: none">For talent</a><a href="#" style="color: #F5F5F0; text-decoration: none">For brands</a><a href="#" style="color: #F5F5F0; text-decoration: none">For agencies</a><a href="#" style="color: #F5F5F0; text-decoration: none">Trust centre</a></nav>
+<nav aria-label="Company" style="flex: 1 1 160px; display: flex; flex-direction: column; gap: 12px; font-size: 15px"><span style="font: 500 12px 'JetBrains Mono', monospace; color: #8E90A6">COMPANY</span><a href="#" style="color: #F5F5F0; text-decoration: none">About us</a><a href="#" style="color: #F5F5F0; text-decoration: none">Newsroom</a><a href="#" style="color: #F5F5F0; text-decoration: none">Contact us</a><a href="#" style="color: #F5F5F0; text-decoration: none">LinkedIn</a></nav>
+<nav aria-label="Legal" style="flex: 1 1 160px; display: flex; flex-direction: column; gap: 12px; font-size: 15px"><span style="font: 500 12px 'JetBrains Mono', monospace; color: #8E90A6">LEGAL</span><a href="#" style="color: #F5F5F0; text-decoration: none">Privacy notice</a><a href="#" style="color: #F5F5F0; text-decoration: none">Account terms</a><a href="#" style="color: #F5F5F0; text-decoration: none">Biometric consent</a><a href="#" style="color: #F5F5F0; text-decoration: none">Licensing terms</a></nav>
+</div>
+<div style="border-top: 1px solid #2A2C48; padding-top: 22px; display: flex; flex-wrap: wrap; gap: 12px 32px; justify-content: space-between; font-size: 13px; color: #8E90A6">
+<span>© 2026 [Legal entity name] · [Registered address] · [Licence / registration no.]</span>
+<span>Likeness, licensed at the source.</span>
+</div>
+</div>
+</footer>
+
+</div>
+
+<script>
+(function(){
+var sw=document.getElementById('switch'),st=document.getElementById('status'),lb=document.getElementById('switch-label'),vf=document.getElementById('verified'),dash=document.querySelector('.dash');
+sw.addEventListener('click',function(){
+var on=!sw.classList.contains('on');
+sw.classList.toggle('on',on);sw.setAttribute('aria-pressed',on);
+st.textContent=on?'Active':'Revoked';st.classList.toggle('off',!on);
+lb.textContent=on?'Consent on. Talent can switch it off at any time.':'Consent off. Distribution stopped, licensees notified.';
+vf.querySelector('span').textContent=on?'Verified · checked just now':'Consent withdrawn · do not use';
+vf.classList.toggle('off',!on);vf.querySelector('circle').setAttribute('fill',on?'#00C389':'#C7C9D1');
+dash.classList.toggle('dimmed',!on);
+});
+var btn=document.querySelector('footer button'),inp=document.getElementById('verify');
+if(btn&&inp){var m=document.createElement('p');m.id='verify-msg';inp.parentNode.after(m);
+btn.addEventListener('click',function(){var v=inp.value.trim().toUpperCase();
+m.textContent=/^CQ-\d{4}-\d{5}$/.test(v)?'Demo: the live product checks '+v+' against the public status service.':'Enter a licence ID like CQ-2026-04817';});}
+})();
+</script>
+</body>
+</html>

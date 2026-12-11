@@ -1,0 +1,13 @@
+# Consentique homepage demo
+
+Design demo of the proposed Consentique homepage (brand "Option 10": Option 6 colours with Option 4 typography).
+
+- Static site, no build step. Everything is in `public/index.html`.
+- Fonts: Archivo and JetBrains Mono (Google Fonts).
+- Marked `noindex`; a banner says it is a demo, not the live site.
+- Interactive: the consent switch in the hero toggles the sample licence on and off; the footer "Verify a licence" box validates an ID format.
+
+Grey boxes are photo placeholders for real, consented talent. Bracketed text ([Talent name], [Legal entity name]) needs real details.
+
+## Deploy
+Render static site: build command `echo "static"`, publish directory `public`.
