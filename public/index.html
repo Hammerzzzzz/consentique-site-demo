@@ -37,7 +37,7 @@ a{color:inherit}
 .nav nav a::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:2px;background:var(--green);transform:scaleX(0);transform-origin:left;transition:transform .3s}
 .nav nav a:hover::after{transform:scaleX(1)}
 .nav .acts{display:flex;gap:6px;align-items:center}
-.nav .acts a{text-decoration:none;font-size:15px;font-weight:500;padding:11px 14px}
+.nav .acts a{text-decoration:none;font-size:15px;font-weight:500;padding:11px 14px;white-space:nowrap}
 .nav .acts .req{background:var(--mid);color:var(--paper);font-weight:600;padding:11px 18px}
 .hero{padding:56px 0 72px}
 .hero-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:64px;align-items:center}
@@ -186,6 +186,7 @@ footer .k{font:500 12px 'JetBrains Mono',monospace;color:#8E90A6}
 .vbox input{flex:1;min-width:0;height:50px;padding:0 14px;border:1px solid #3A3C58;background:#07071F;color:var(--paper);font:14px 'JetBrains Mono',monospace}
 .vbox button{height:50px;padding:0 18px;border:0;background:var(--green);color:var(--mid);font:600 14px Archivo,sans-serif;cursor:pointer}
 #verify-msg{font:13px 'JetBrains Mono',monospace;color:var(--off);min-height:18px;margin:0}
+@media (max-width:1100px){.nav nav{display:none}}
 @media (max-width:1000px){
 .hero-grid,.two,.how-grid,.sw-grid,.duo{grid-template-columns:minmax(0,1fr);gap:48px}
 .reel{justify-self:start;max-width:520px}
