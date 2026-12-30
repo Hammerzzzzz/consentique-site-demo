@@ -15,3 +15,4 @@ Render static site: build command `echo "static"`, publish directory `public`.
 ## LinkedIn brand kit
 `public/linkedin/` holds the LinkedIn assets (logo, company cover, founder banner, posts, carousel, link image), each with a Download PNG button that exports at upload size.
 It is deployed as a second Render static site whose build step copies the founding-contributor portraits from consentique.com into `public/img/`, so the export can embed them.
+The company cover is the exception: its three photos are fixed files in `public/linkedin/cover/`, so a rebuild cannot change who it shows.
